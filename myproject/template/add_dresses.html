@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <title>Add Dresses | Admin</title>
+
+  <!-- Bootstrap 3 CSS -->
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+  <style>
+    body{
+      background:#f5f6fa;
+      font-family:'Work Sans',sans-serif;
+    }
+
+    .navbar-inverse{
+      background:#3c8dbc;
+      border:none;
+      padding:20px;
+      text-align:center;
+    }
+
+    .sidebar{
+      background:#3c8dbc;
+      min-height:100vh;
+      color:#fff;
+    }
+
+    .sidebar h3{
+      text-align:center;
+      padding:15px;
+      margin:0;
+    }
+
+    .sidebar ul li a{
+      color:#ecf0f1;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li.active a{
+      background:#34495e;
+    }
+
+    .card{
+      background:#fff;
+      padding:30px;
+      border-radius:8px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      margin-top:40px;
+    }
+
+    .form-control{
+      height:45px;
+      border-radius:6px;
+    }
+
+    .add-btn{
+      background:#1A237E;
+      color:#fff;
+      font-weight:600;
+      border:none;
+      border-radius:6px;
+      padding:12px;
+    }
+
+    .add-btn:hover{
+      background:#0d154f;
+    }
+
+    /* Message Box Style */
+    .custom-alert{
+      border-radius:8px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      font-size:15px;
+      padding:15px 20px;
+      margin-top:20px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ MESSAGE SECTION -->
+{% if messages %}
+<div class="container" style="width:60%;">
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible custom-alert">
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+
+      {% if message.tags == 'success' %}
+        <strong style="color:#2e7d32;">✔ Success! </strong>
+      {% elif message.tags == 'error' %}
+        <strong style="color:#c62828;">⚠ Error! </strong>
+      {% endif %}
+
+      {{ message }}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- TOP NAV -->
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a class="navbar-brand" href="#" style="font-size:25px; color:white;">
+        Marriage Rental Admin
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-md-2 sidebar">
+      <h3>ADMIN PANEL</h3>
+      <ul class="nav nav-pills nav-stacked">
+        <li><a href="#">Dashboard</a></li>
+        <li class="active"><a href="add_dresses">Add Dresses</a></li>
+        <li><a href="admin_view_bridedress">Bride outfits</a></li>
+        <li><a href="admin_view_groomdress">Groom outfits</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="col-md-10">
+      <div class="card col-md-6 col-md-offset-3">
+
+        <h3 align="center">Add Dresses</h3>
+        <p align="center">Bride & Groom Collection</p>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <input type="text" class="form-control"
+                   name="dressname" placeholder="Dress Name" required>
+          </div>
+
+          <div class="form-group">
+            <select class="form-control" name="category" required>
+              <option value="" disabled selected>Select Category</option>
+              <option value="Bridal">Bridal Wear</option>
+              <option value="Groom">Groom Wear</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Available Sizes</label><br>
+            {% for s in sizes %}
+              <label class="checkbox-inline">
+                <input type="checkbox" name="size" value="{{ s.id }}">
+                {{ s.size }}
+              </label>
+            {% endfor %}
+          </div>
+
+          <div class="form-group">
+            <input type="text" class="form-control"
+                   name="color" placeholder="Color" required>
+          </div>
+
+          <div class="form-group">
+            <input type="number" class="form-control"
+                   name="rent_price" placeholder="Rent Price" required>
+          </div>
+
+          <div class="form-group">
+            <input type="number" class="form-control"
+                   name="security_deposit"
+                   placeholder="Security Deposit" required>
+          </div>
+
+          <div class="form-group">
+            <input type="file" class="form-control"
+                   name="image" required>
+          </div>
+
+          <div class="form-group">
+            <label>Product Highlights</label>
+            <textarea class="form-control"
+                      name="highlights"
+                      rows="5"
+                      placeholder="Enter one highlight per line"
+                      required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-block add-btn">
+            Add Dress
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ✅ Bootstrap 3 JS (Required for Close Button) -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>
+

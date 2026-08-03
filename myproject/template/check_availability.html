@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>{{ dress.dressname }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Start Date:</label>
+    <input type="date" name="start_date" required>
+
+    <label>End Date:</label>
+    <input type="date" name="end_date" required>
+
+    <button type="submit">Check Availability</button>
+</form>
+
+{% if available is not None %}
+    {% if available %}
+        <p style="color:green;">✅ Available</p>
+    {% else %}
+        <p style="color:red;">❌ Not Available</p>
+    {% endif %}
+{% endif %}
+
+</body>
+</html>

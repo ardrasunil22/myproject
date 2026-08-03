@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Condition & Fine Report</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<h3>Return Product - Booking #{{ booking.id }}</h3>
+<form method="post">
+    {% csrf_token %}
+    <label for="condition">Condition:</label>
+    <select name="condition">
+        <option value="Good">Good</option>
+        <option value="Damaged">Damaged</option>
+        <option value="Lost">Lost</option>
+    </select>
+    <button type="submit">Submit Return</button>
+</form></body>
+</html>

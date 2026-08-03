@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Pending Return Requests</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+            <th>User</th>
+            <th>Dress</th>
+            <th>Booking Date</th>
+            <th>Total Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ret in returns %}
+        <tr>
+            <td>{{ ret.booking.id }}</td>
+            <td>{{ ret.booking.user_details.name }}</td>
+            <td>{{ ret.booking.dress_details.dressname }}</td>
+            <td>{{ ret.booking.booking_date|date:"d M Y H:i" }}</td>
+            <td>₹{{ ret.booking.total_price }}</td>
+            <td><a href="{% url 'process_return' ret.id %}" class="btn btn-primary">Process</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center text-muted">No pending returns</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Rental</title>
+
+<!-- Bootstrap 4 CSS -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+    font-family:'Poppins', sans-serif;
+    background:#fff;
+    overflow-x:hidden;
+}
+
+.section-padding{
+    padding:110px 0;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    padding:18px 0;
+    transition:0.3s;
+}
+
+.navbar-brand{
+    font-family:'Playfair Display', serif;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:#b76e79 !important;
+}
+
+.nav-link{
+    color:#333 !important;
+    font-weight:500;
+    margin-left:20px;
+    position:relative;
+}
+
+.nav-link::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:2px;
+    left:0;
+    bottom:-5px;
+    background:#b76e79;
+    transition:0.3s;
+}
+
+.nav-link:hover::after{
+    width:100%;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    background:url("{% static 'images/imagee.jpg' %}") no-repeat center 20%;
+    background-size:cover;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to right, rgba(0,0,0,0.55), rgba(183,110,121,0.35));
+}
+
+.hero-content{
+    position:relative;
+    color:#fff;
+    z-index:2;
+    max-width:800px;
+}
+
+.hero-content h1{
+    font-family:'Playfair Display', serif;
+    font-size:72px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+.hero-content p{
+    font-size:22px;
+    font-weight:300;
+    margin-bottom:35px;
+}
+
+.btn-custom{
+    background:#b76e79;
+    color:#fff;
+    padding:14px 45px;
+    border-radius:50px;
+    font-weight:600;
+    letter-spacing:1px;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(183,110,121,0.4);
+}
+
+.btn-custom:hover{
+    background:#fff;
+    color:#b76e79;
+    border:1px solid #b76e79;
+}
+
+/* ===== FEATURES ===== */
+.features{
+    background:#faf7f5;
+}
+
+.section-title{
+    font-family:'Playfair Display', serif;
+    font-size:42px;
+    margin-bottom:70px;
+}
+
+.feature-card{
+    background:#fff;
+    padding:50px 35px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.feature-card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.1);
+}
+
+.feature-icon{
+    font-size:50px;
+    color:#b76e79;
+    margin-bottom:20px;
+}
+
+.feature-card h4{
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.feature-card p{
+    color:#777;
+    font-size:15px;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    background:#111;
+    color:#bbb;
+    text-align:center;
+    padding:35px 0;
+    font-size:14px;
+}
+
+.footer span{
+    color:#b76e79;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Wedding Rental</a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="bride_dresses">Bride</a></li>
+        <li class="nav-item"><a class="nav-link" href="groom_dresses">Groom</a></li>
+        <li class="nav-item"><a class="nav-link" href="view_wishlist">Wishlist</a></li>
+        <li class="nav-item"><a class="nav-link" href="view_cart">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="user_booking">Bookings</a></li>
+           <li class="nav-item"><a class="nav-link" href="profile">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="logout">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Make Your Wedding Magical</h1>
+        <p>Luxury Bridal & Groom Dresses for Your Special Day</p>
+        <a href="bride_dresses" class="btn btn-custom">Explore Collection</a>
+    </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features section-padding">
+<div class="container text-center">
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">❤</div>
+                <h4>Premium Designs</h4>
+                <p>Handpicked luxury bridal & groom collections.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h4>Easy Booking</h4>
+                <p>Simple date selection and fast confirmation.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h4>Affordable Luxury</h4>
+                <p>Designer outfits at rental-friendly prices.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+    © 2026 <span>Wedding Rental</span>. All Rights Reserved.
+</div>
+
+<!-- Bootstrap 4 JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
+
+
+

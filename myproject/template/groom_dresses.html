@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+<meta charset="UTF-8">
+<title>Bride Dresses</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:#faf7f5;
+    overflow-x:hidden;
+}
+
+/* ===== NAVBAR (MATCHING HOME THEME) ===== */
+.navbar{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
+    padding:18px 0;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.navbar-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.navbar-brand{
+    font-family:'Playfair Display', serif;
+    font-size:28px;
+    font-weight:700;
+    color:#b76e79;
+    text-decoration:none;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:2px;
+    left:0;
+    bottom:-4px;
+    background:#b76e79;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* ===== SEARCH SECTION ===== */
+.search-section{
+    display:flex;
+    justify-content:center;
+    margin:60px 0 70px;
+}
+/* Search Box Container */
+.search-box{
+    width:600px;
+    max-width:90%;
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border-radius:60px;
+    padding:8px;
+    box-shadow:0 15px 45px rgba(183,110,121,0.20);
+    transition:0.4s ease;
+}
+
+/* Hover Effect */
+.search-box:hover{
+    box-shadow:0 18px 45px rgba(183,110,121,0.25);
+}
+
+.search-box:focus-within{
+    box-shadow:0 20px 60px rgba(183,110,121,0.35);
+    transform:translateY(-3px);
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:18px 25px;
+    font-size:15px;
+    border-radius:60px;
+    font-family:'Poppins', sans-serif;
+}
+
+/* Button */
+.search-box button{
+    border:none;
+    background:linear-gradient(45deg,#b76e79,#d98b97);
+    color:#fff;
+    padding:16px 40px;
+    border-radius:60px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+/* Button Hover */
+.search-box button:hover{
+    transform:scale(1.05);
+}
+
+/* ===== PAGE TITLE ===== */
+.page-title{
+    text-align:center;
+    font-family:'Playfair Display', serif;
+    font-size:42px;
+    margin:60px 0 40px;
+    color:#333;
+}
+
+/* ===== CARD WRAPPER ===== */
+/* ===== CARD WRAPPER ===== */
+/* ===== CARD WRAPPER ===== */
+.wrapper{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);  /* 4 cards per row */
+    gap:25px;
+    padding:0 40px 80px;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    transition:0.3s ease;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 35px rgba(0,0,0,0.15);
+}
+
+/* ===== CARD IMAGE ===== */
+.card img{
+    width:100%;
+    height:480px;        /* small height */
+    object-fit:contain;  /* show full image */
+    display:block;
+     margin-top:8px;
+}
+
+.card:hover img{
+    transform:scale(1.04);
+}
+
+/* ===== CONTENT ===== */
+.content{
+    padding:12px;
+}
+
+.content h3{
+    font-size:15px;
+    margin:0 0 6px;
+}
+
+.content p{
+    font-size:12px;
+    margin:4px 0;
+}
+
+.price{
+   font-size:18px;
+    font-weight:600;
+    color:#b76e79;
+    margin-top:8px;
+}
+.size-tag{
+    display:inline-block;
+    border:1px solid #b76e79;
+    color:#b76e79;
+    border-radius:20px;
+    padding:5px 12px;
+    font-size:12px;
+    margin:5px 5px 0 0;
+    background:#fff;
+}
+/* ===== HIGHLIGHTS ===== */
+.highlights{
+    margin-top:15px;
+}
+
+.highlights summary{
+    cursor:pointer;
+    font-weight:600;
+    color:#333;
+}
+
+.highlights ul{
+    margin:8px 0 0;
+    padding-left:18px;
+    color:#333;
+    font-size:13px;
+}
+
+/* ===== BUTTONS ===== */
+.button-group{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+}
+
+.btn{
+    padding:8px 18px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:500;
+    font-size:13px;
+    transition:0.3s;
+    color:#fff;
+}
+
+.btn-update{
+    background:#b76e79;
+}
+
+.btn-update:hover{
+    background:#a05a66;
+}
+
+.btn-delete{
+    background:#333;
+}
+
+.btn-delete:hover{
+    background:#000;
+}
+
+/* ===== EMPTY MESSAGE ===== */
+.empty{
+    text-align:center;
+    margin-top:50px;
+    color:#777;
+}
+
+.action-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+}
+
+.wishlist-btn{
+    flex:1;
+    border:2px solid #ff4d6d;
+    border-radius:12px;
+    padding:12px 0;
+    text-align:center;
+    text-decoration:none;
+    font-weight:600;
+    color:#ff4d6d;
+    transition:0.3s;
+}
+
+.wishlist-btn:hover{
+    background:#ff4d6d;
+    color:#fff;
+}
+
+.cart-btn{
+    flex:1;
+    background: linear-gradient(45deg, #b76e79, #d98b97);
+    border:none;
+    border-radius:12px;
+    padding:12px 0;
+    text-align:center;
+    text-decoration:none;
+    font-weight:600;
+    color:#fff;
+    transition:0.3s;
+}
+
+.cart-btn:hover{
+    background:#5a189a;
+}
+
+.empty{
+    text-align:center;
+    color:#888;
+    margin-top:50px;
+    font-size:16px;
+}
+
+/* ===== PREMIUM MESSAGE DESIGN WITH CLOSE ===== */
+.message-container{
+    position:fixed;
+    top:90px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:9999;
+}
+
+.custom-alert{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    min-width:320px;
+    padding:14px 25px;
+    border-radius:50px;
+    font-weight:500;
+    font-size:15px;
+    color:#fff;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    animation:slideDown 0.5s ease, fadeOut 0.5s ease 4s forwards;
+}
+
+/* Success */
+.custom-alert.success {
+    background: linear-gradient(135deg, #28a745, #71d88b); /* green gradient */
+    color: #fff; /* ensures text is white on green */
+}
+
+/* Info */
+.custom-alert.info{
+   background: linear-gradient(135deg, #dc3545, #ff6b6b); /* red gradient */
+    color: #fff; /* ensures text is readable */
+}
+
+.custom-alert.error {
+    background: linear-gradient(135deg, #dc3545, #ff6b6b); /* red gradient */
+    color: #fff; /* ensures text is readable */
+}
+
+/* Close Button */
+.close-btn{
+    cursor:pointer;
+    font-size:20px;
+    font-weight:bold;
+    padding-left:10px;
+    transition:0.3s;
+}
+
+.close-btn:hover{
+    opacity:0.7;
+}
+
+/* Animations for Bottom */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px); /* start below */
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);   /* slide to place */
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translate(-50%, 20px); /* fade and move down */
+    }
+}
+
+
+/* ===== MESSAGE CONTAINER ===== */
+.message-container {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: auto;
+    max-width: 400px;
+}
+
+/* ===== CUSTOM ALERT ===== */
+.custom-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 20px;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 15px;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    margin-top: 10px;
+    opacity: 0.95;
+}
+
+/* Success Message (Green) */
+.custom-alert.success {
+    background: linear-gradient(135deg, #28a745, #71d88b);
+}
+
+/* Info Message (Blue) */
+.custom-alert.info {
+    background: linear-gradient(135deg, #17a2b8, #6cc9d9);
+}
+
+/* Warning Message (Yellow/Orange) */
+.custom-alert.warning {
+    background: linear-gradient(135deg, #ffc107, #ffdb58);
+    color: #111;
+}
+
+/* Error Message (Red) */
+.custom-alert.error {
+    background: linear-gradient(135deg, #dc3545, #ff6b6b);
+}
+
+/* Close Button */
+.close-btn {
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    padding-left: 10px;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    opacity: 0.7;
+}
+
+/* Optional: fade out after 5 seconds */
+.custom-alert {
+    animation: fadeIn 0.5s ease, fadeOut 0.5s ease 5s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-20px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="navbar-container">
+        <a href="#" class="navbar-brand">Wedding Rental</a>
+        <div class="nav-links">
+            <a href="bride_dresses">Bride</a>
+            <a href="groom_dresses">Groom</a>
+            <a href="view_cart">Cart</a>
+            <a href="logout">Logout</a>
+        </div>
+    </div>
+</div>
+<div class="search-section">
+    <form method="get" action="search_dress" class="search-box">
+        <input type="text"
+               name="q"
+               placeholder="Search your dream groom dress..."
+               value="{{ query|default:'' }}">
+        <button type="submit">Search</button>
+    </form>
+</div>
+<h2 class="page-title">Groom Dresses Collection</h2>
+
+{% if dresses %}
+<div class="wrapper">
+    {% for d in dresses %}
+    <div class="card">
+
+        <img src="{{ d.image.url }}" alt="{{ d.dressname }}">
+
+        <div class="content">
+            <h3>{{ d.dressname }}</h3>
+            <p><b>Color:</b> {{ d.color }}</p>
+            <p class="price">₹ {{ d.rent_price }}</p>
+
+            <div class="sizes">
+                <b>Available Sizes:</b><br>
+                {% for s in d.size.all %}
+                    <span class="size-tag">{{ s.size }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="highlights">
+                <details>
+                    <summary>Highlights</summary>
+                    <ul>
+                        {% for line in d.highlights.splitlines %}
+                            {% if line %}
+                                <li>{{ line }}</li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </details>
+            </div>
+
+            <div class="action-buttons">
+                <a href="add_wishlist/{{d.id}}" class="wishlist-btn">
+                    ♡ Wishlist
+                </a>
+
+                <a href="add_to_cart/{{d.id }}" class="cart-btn">
+                    Add Cart
+                </a>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p class="empty">No bridal dresses available.</p>
+{% endif %}
+
+{% if messages %}
+<div class="message-container">
+    {% for message in messages %}
+        <div class="custom-alert {{ message.tags }}">
+            <span class="msg-text">{{ message }}</span>
+            <span class="close-btn" onclick="this.parentElement.style.display='none';">
+                &times;
+            </span>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<div class="message-container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="custom-alert
+                {% if message.tags %}{{ message.tags }}{% endif %}">
+                <span>{{ message|safe }}</span>
+                <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+</body>
+</html>
+
+
