@@ -22,7 +22,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.index),
+    path('index',views.index),
     path('register',views.register),
     path('login',views.login),
     path('forgot',views.forgot_password,name="forgot"),
